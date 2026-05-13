@@ -40,19 +40,19 @@ def build_model():
     return model
 
 
-def save_model(model, path: str = "models/neumonia_model.h5"):
-    """Guarda el modelo en disco."""
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+def save_model(model, path: str = "models/neumonia_model.keras"):
+    """Guarda el modelo en disco usando Keras 3 format (.keras)."""
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     model.save(path)
     print(f"Modelo guardado en {path}")
 
 
-def load_model(path: str = "models/neumonia_model.h5"):
+def load_model(path: str = "models/neumonia_model.keras"):
     """
     Carga el modelo desde disco. Si no existe, lo construye y guarda.
     
     Args:
-        path: Ruta al archivo .h5 del modelo.
+        path: Ruta al archivo .keras del modelo.
     
     Returns:
         Modelo Keras listo para inferencia.

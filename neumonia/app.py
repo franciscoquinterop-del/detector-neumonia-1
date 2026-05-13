@@ -7,7 +7,7 @@ from PIL import Image
 import sys
 import os
 
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
 from predictor import load_image, predict, get_result_color
 from model import load_model
@@ -55,7 +55,7 @@ st.divider()
 # ── Carga del modelo (cacheado para no recargar en cada interacción) ─────────
 @st.cache_resource(show_spinner="Cargando modelo de IA...")
 def get_model():
-    return load_model("models/neumonia_model.h5")
+    return load_model("models/neumonia_model.keras")
 
 
 model = get_model()
@@ -74,7 +74,7 @@ if uploaded_file is not None:
     st.subheader("🖼️ Imagen cargada")
     try:
         img = load_image(uploaded_file)
-        st.image(img, caption=f"Archivo: {uploaded_file.name}", use_container_width=True)
+        st.image(img, caption=f"Archivo: {uploaded_file.name}", use_column_width=True)
     except ValueError as e:
         st.error(f"Error al cargar la imagen: {e}")
         st.stop()
@@ -83,7 +83,7 @@ if uploaded_file is not None:
 
     # ── Botón de predicción ──────────────────────────────────────────────────
     st.subheader("🔬 Análisis de neumonía")
-    if st.button("Analizar imagen", type="primary", use_container_width=True):
+    if st.button("Analizar imagen", type="primary"):
         with st.spinner("Analizando radiografía..."):
             result = predict(model, img)
 
